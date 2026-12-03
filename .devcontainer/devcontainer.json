@@ -1,11 +1,8 @@
 {
   "name": "TypeScript Next.js",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "22"
-    }
-  },
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "runArgs": ["--userns=keep-id"],
+  "containerUser": "node",
   "postCreateCommand": "if [ -f package.json ]; then npm install; else echo 'No package.json found; skipping dependency installation.'; fi",
   "forwardPorts": [3000],
   "portsAttributes": {
@@ -17,6 +14,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        "GitHub.copilot",
         "dbaeumer.vscode-eslint",
         "bradlc.vscode-tailwindcss",
         "esbenp.prettier-vscode"
