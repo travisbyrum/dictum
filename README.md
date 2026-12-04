@@ -14,3 +14,14 @@ podman compose up -d
 Open [http://localhost:3000](http://localhost:3000). Follow the logs with `podman compose logs -f app` and stop the app with `podman compose down`.
 
 The `app` service is built from `Containerfile`, runs as the built-in `node` user, and bind-mounts the project source. Dependencies are stored in the Compose-managed `node_modules` volume.
+
+## Checks
+
+Run the linter and unit tests in the app container:
+
+```sh
+podman compose run --rm app npm run lint
+podman compose run --rm app npm test
+```
+
+GitHub Actions runs both checks on pull requests and pushes to `main`.
