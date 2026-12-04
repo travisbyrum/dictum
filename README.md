@@ -1,26 +1,16 @@
 # Dictum
 
-A starter app built with Next.js App Router, TypeScript, and Tailwind CSS.
+A Next.js App Router starter built with TypeScript and Tailwind CSS. All Node.js and npm commands run inside rootless Podman containers; do not run them on the host.
 
-## Getting started
+## Development
 
-Install dependencies and start the development server:
+Start the rootless Podman machine if needed, then initialize the app's dependency volume and start the development server:
 
-```bash
-npm install
-npm run dev
+```sh
+podman compose run --rm app npm ci
+podman compose up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Edit `src/app/page.tsx` to update the home page.
+Open [http://localhost:3000](http://localhost:3000). Follow the logs with `podman compose logs -f app` and stop the app with `podman compose down`.
 
-## Scripts
-
-- `npm run dev` — start the development server
-- `npm run build` — create a production build
-- `npm run start` — serve the production build
-- `npm run lint` — run ESLint
-
-## Project structure
-
-- `src/app/` — App Router pages, layout, and global styles
-- `public/` — static assets
+The `app` service is built from `Containerfile`, runs as the built-in `node` user, and bind-mounts the project source. Dependencies are stored in the Compose-managed `node_modules` volume.
