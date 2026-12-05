@@ -110,7 +110,7 @@ function StatusMark({ status }: { status: StudyStatus }) {
 }
 
 export default function Home() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [activeTab, setActiveTab] = useState<ViewTab>("worklist");
   const [studies, setStudies] = useState(initialStudies);
   const [selectedStudyId, setSelectedStudyId] = useState(initialStudies[0].id);

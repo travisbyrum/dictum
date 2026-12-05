@@ -26,16 +26,18 @@ test("switches between light and dark themes", () => {
   render(<Home />);
 
   const darkModeButton = screen.getByRole("button", { name: "Dark mode" });
-  expect(document.documentElement.dataset.theme).toBe("light");
-
-  fireEvent.click(darkModeButton);
-
   expect(document.documentElement.dataset.theme).toBe("dark");
   expect(darkModeButton.getAttribute("aria-pressed")).toBe("true");
 
   fireEvent.click(darkModeButton);
 
   expect(document.documentElement.dataset.theme).toBe("light");
+  expect(darkModeButton.getAttribute("aria-pressed")).toBe("false");
+
+  fireEvent.click(darkModeButton);
+
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(darkModeButton.getAttribute("aria-pressed")).toBe("true");
 });
 
 test("uses responsive utility classes for narrow worklists and forms", () => {
