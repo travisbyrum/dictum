@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T22:39:21-05:00",
+  "title": "Design System: Dictum",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Reading room display",
+        "purpose": "Page titles and section headings."
+      },
+      "data": {
+        "displayName": "Accession data",
+        "purpose": "Accession identifiers only."
+      }
+    },
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "140ms ease",
+        "purpose": "Quiet color and border transitions on controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "700px"
+      },
+      {
+        "name": "compact",
+        "value": "400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A square cobalt action for saving or creating a study.",
+      "html": "<button class=\"ds-primary\">Save draft</button>",
+      "css": ".ds-primary { min-height: 42px; padding: 0 16px; color: var(--blue-foreground); background: var(--blue); border: 1px solid var(--blue); border-radius: 0; font: 650 12px/1.5 system-ui, sans-serif; transition: background 140ms ease, border-color 140ms ease; } .ds-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); } .ds-primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; } .ds-primary:disabled { color: var(--muted); background: var(--paper); border-color: var(--rule-strong); }"
+    },
+    {
+      "name": "Study identifier field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "A clearly labeled identifier field with a visible cobalt focus state.",
+      "html": "<label class=\"ds-field\"><span>Accession number</span><input type=\"text\" placeholder=\"Enter accession number\"></label>",
+      "css": ".ds-field { display: grid; gap: 8px; color: var(--ink); font: 650 12px/1.5 system-ui, sans-serif; } .ds-field input { width: 100%; height: 47px; padding: 0 12px; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 0; font: 400 13px/1.5 system-ui, sans-serif; } .ds-field input:focus-visible { border-color: var(--blue); outline: 3px solid var(--blue-wash); outline-offset: 0; }"
+    },
+    {
+      "name": "View tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Horizontal view navigation with a clear cobalt underline for the active tab.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Reading room views\"><button class=\"ds-tab ds-tab-active\" aria-current=\"page\">Worklist</button><button class=\"ds-tab\">Create study</button></nav>",
+      "css": ".ds-tabs { display: flex; gap: 30px; border-bottom: 1px solid var(--rule); } .ds-tab { position: relative; min-height: 56px; padding: 0 2px; color: var(--muted); background: transparent; border: 0; font: 600 13px/1.5 system-ui, sans-serif; } .ds-tab:hover, .ds-tab-active { color: var(--blue-deep); } .ds-tab-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 3px; background: var(--blue); content: ''; } .ds-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Study status",
+      "kind": "chip",
+      "refersTo": "status-saved",
+      "description": "A text-labeled status paired with a small dot; status is never conveyed by color alone.",
+      "html": "<span class=\"ds-status\"><span aria-hidden=\"true\"></span>Draft saved</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 5px; color: var(--green); font: 620 10px/1.5 system-ui, sans-serif; } .ds-status > span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }"
+    },
+    {
+      "name": "Worklist row",
+      "kind": "custom",
+      "refersTo": "worklist-row-selected",
+      "description": "A ruled study entry with a pale cobalt selected state.",
+      "html": "<button class=\"ds-study-row\"><span><strong>SYN-1048</strong><small>ACC-260412-0841</small></span><span class=\"ds-study-selected\">CT chest without contrast</span></button>",
+      "css": ".ds-study-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 80px; padding: 14px 11px; color: var(--ink); text-align: left; background: var(--sheet); border: 0; border-bottom: 1px solid var(--rule); font: 400 12px/1.5 system-ui, sans-serif; } .ds-study-row:hover { background: var(--paper); } .ds-study-row:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; } .ds-study-row strong, .ds-study-row small { display: block; } .ds-study-row small { margin-top: 4px; color: var(--muted); font: 400 10px/1.5 ui-monospace, monospace; } .ds-study-selected { padding: 4px 8px; background: var(--blue-wash); }"
+    },
+    {
+      "name": "Theme toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "A compact, labeled control for switching between the independently composed light and dark palettes.",
+      "html": "<button class=\"ds-theme-toggle\" aria-pressed=\"false\"><svg aria-hidden=\"true\"><!-- theme icon --></svg><span>Dark mode</span></button>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 9px; color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); font: 620 11px/1.5 system-ui, sans-serif; } .ds-theme-toggle:hover { color: var(--ink); border-color: var(--rule-strong); } .ds-theme-toggle[aria-pressed=\"true\"] { color: var(--blue-deep); background: var(--blue-wash); border-color: var(--blue-wash); } .ds-theme-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clinical Accession Ledger",
+    "overview": "Dictum's reading-room interface treats the worklist as a working register, not a collection of floating cards. Cool paper surfaces, graphite rules, and cobalt navigation make identifiers easy to scan while keeping the current study and its draft in one continuous workspace. The system uses a restrained palette; status colors are reserved for state, and every state is named in text as well.\n\nA manually selected dark theme uses its own graphite surfaces and lifted semantic accents rather than mechanically inverting the light palette. Typography stays workmanlike and compact: a system sans for navigation and reading, with a mono face reserved for accession identifiers. Both themes stay flat and deliberately legible, with selection and focus shown by contrast and rules rather than decorative depth.",
+    "keyCharacteristics": [
+      "Ruled, table-like study records with patient ID and accession in clear hierarchy.",
+      "Cobalt reserved for active navigation, selection, and primary actions.",
+      "Clinical statuses pair color with explicit text.",
+      "Distinct light and dark palettes preserve contrast across reading-room conditions.",
+      "Square controls and low-contrast dividers keep attention on study content."
+    ],
+    "rules": [
+      {
+        "name": "The Identifier Rule",
+        "body": "Patient IDs and accession numbers must remain visually distinct from descriptive exam text; use the mono face only for accession-like values.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Register Rule",
+        "body": "Do not add ambient shadows to ledger rows, tabs, or the main workspace; use rules and state contrast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep patient ID, accession number, exam, and status in stable, scannable positions.",
+      "Do reserve monospace for accession-like identifiers.",
+      "Do pair every state color with readable text.",
+      "Do preserve visible keyboard focus on tabs, buttons, and fields."
+    ],
+    "donts": [
+      "Don't turn the register into a grid of nested cards or decorative dashboard metrics.",
+      "Don't use a thick accent stripe to mark selected study rows.",
+      "Don't use color as the sole status or validation signal.",
+      "Don't decorate clinical labels with monospace or uppercase styling when they are not measurements or metadata."
+    ]
+  }
+}

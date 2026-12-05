@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --paper: #f2f5f8;
+  --sheet: #ffffff;
+  --ink: #172433;
+  --muted: #596a7b;
+  --quiet: #536779;
+  --rule: #d7dfe7;
+  --rule-strong: #bdc9d5;
+  --blue: #204fca;
+  --blue-deep: #173da4;
+  --blue-wash: #e8efff;
+  --blue-foreground: #ffffff;
+  --green: #17684d;
+  --green-wash: #e5f3ed;
+  --amber: #805100;
+  --amber-wash: #fff3d8;
+  --danger: #a13d39;
+  --danger-wash: #fff0ee;
+  --focus: #6e91ed;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1720;
+  --sheet: #18232e;
+  --ink: #e8eef5;
+  --muted: #b7c4d2;
+  --quiet: #9aadc0;
+  --rule: #334250;
+  --rule-strong: #4b5c6e;
+  --blue: #8fb4ff;
+  --blue-deep: #bed1ff;
+  --blue-wash: #243954;
+  --blue-foreground: #122033;
+  --green: #83dcb0;
+  --green-wash: #1d3b31;
+  --amber: #f5cd7c;
+  --amber-wash: #40341f;
+  --danger: #ffaaa3;
+  --danger-wash: #482c2a;
+  --focus: #9cbaff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-quiet: var(--quiet);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
+  --color-blue-wash: var(--blue-wash);
+  --color-blue-foreground: var(--blue-foreground);
+  --color-green: var(--green);
+  --color-green-wash: var(--green-wash);
+  --color-amber: var(--amber);
+  --color-amber-wash: var(--amber-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-focus: var(--focus);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
