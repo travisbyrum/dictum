@@ -9,6 +9,7 @@ test("shows worklist and create study tabs", () => {
 
   expect(screen.getByRole("tab", { name: /worklist/i })).toBeDefined();
   expect(screen.getByRole("tab", { name: /create study/i })).toBeDefined();
+  expect(screen.queryByText("RADIOLOGY")).toBeNull();
   expect(screen.getByText(/do not enter real patient information/i)).toBeDefined();
 });
 

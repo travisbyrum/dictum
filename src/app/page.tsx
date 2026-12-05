@@ -259,13 +259,6 @@ export default function Home() {
             <span>dictum</span>
           </Link>
           <div className="flex items-center gap-4 text-muted max-[700px]:gap-[10px]">
-            <span className="text-[10px] font-bold tracking-[0.095em] text-quiet max-[700px]:hidden">
-              RADIOLOGY
-            </span>
-            <span
-              className="h-[18px] w-px bg-rule max-[700px]:hidden"
-              aria-hidden="true"
-            />
             <span className="inline-flex items-center gap-2 text-[12px]">
               <span
                 className="h-[7px] w-[7px] rounded-full bg-green"
