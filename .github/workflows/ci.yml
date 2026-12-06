@@ -13,6 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate macOS icon format
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          icon = Path("src-tauri/icons/icon.icns").read_bytes()
+          if len(icon) < 8 or icon[:4] != b"icns" or int.from_bytes(icon[4:8], "big") != len(icon):
+              raise SystemExit("src-tauri/icons/icon.icns must be a valid ICNS file")
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: 22
