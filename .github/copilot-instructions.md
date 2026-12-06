@@ -25,6 +25,18 @@ Dictum is a small Next.js App Router starter, not a mature product application. 
 
 App Router pages and layouts are Server Components by default. Add a `"use client"` boundary only where interactivity, React client hooks, or browser APIs require it. Use the existing path alias and Tailwind v4 setup rather than introducing parallel conventions.
 
+## Voice transcription architecture decisions
+
+Before changing voice dictation, transcription, or desktop packaging, read [`docs/voice-transcription-architecture.md`](../docs/voice-transcription-architecture.md). These are the current project decisions:
+
+- Package the shared UI as a **Tauri** desktop app and run **local Whisper through `whisper.cpp`**; bundle the selected model with the app.
+- Target **macOS Apple Silicon, macOS Intel, and Windows x64**. Windows ARM64 is out of scope.
+- Keep the website as a synthetic-only mock: no microphone access, real audio capture, transcription service, or browser persistence.
+- Treat any future transcript as an unverified draft for explicit user review. Do not silently submit or save it.
+- The prototype has no PHI. Do not introduce real patient data; any future PHI support requires a separate data-handling and security review.
+
+Minimum supported OS versions, exact model selection, and model size limits are not yet decided. Validate packaging, microphone permissions, and local inference on all three supported targets before claiming desktop support.
+
 ## Container-only setup and validation
 
 **Never run `node`, `npm`, or `npx` directly on the host.** Use rootless Podman for all Node.js and npm commands; do not use Docker. The source is bind-mounted at `/app`, and dependencies belong in the Compose-managed `/app/node_modules` volume, never in a host `node_modules` directory.
