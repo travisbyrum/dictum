@@ -43,7 +43,7 @@ cargo tauri build
 
 The build runs `next build` in the Podman container and packages its static `out/` export. Build on macOS for Apple Silicon or Intel, and on Windows for x64. Windows ARM64 is not supported. These initial settings do not enable microphone capture or transcription.
 
-Push a version tag such as `v0.1.1` to run the **Desktop release** workflow. It builds macOS Apple Silicon, macOS Intel, and Windows x64 bundles, uploads them as workflow artifacts, and creates a draft GitHub Release. These bundles are unsigned; review and sign them before publishing.
+Push a version tag such as `v0.1.2` to run the **Desktop release** workflow. It builds macOS Apple Silicon, macOS Intel, and Windows x64 bundles, uploads them as workflow artifacts, and creates a draft GitHub Release. These bundles are unsigned; review and sign them before publishing.
 
 ## Checks
 

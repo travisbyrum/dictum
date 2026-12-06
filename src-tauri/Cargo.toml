@@ -1,6 +1,6 @@
 [package]
 name = "dictum"
-version = "0.1.1"
+version = "0.1.2"
 description = "Dictum desktop application"
 edition = "2021"
 
