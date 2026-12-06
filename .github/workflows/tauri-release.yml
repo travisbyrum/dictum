@@ -1,0 +1,88 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify release tag matches app version
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          version = json.load(open("src-tauri/tauri.conf.json", encoding="utf-8"))["version"]
+          expected_tag = f"v{version}"
+          if os.environ["GITHUB_REF_NAME"] != expected_tag:
+              raise SystemExit(f"Tag must be {expected_tag}")
+          PY
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+      - name: Build static frontend in Node.js container
+        run: podman run --rm -v "$GITHUB_WORKSPACE:/app:Z" -w /app node:22-bookworm-slim sh -c 'npm ci && npm run build'
+      - name: Upload static frontend
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-export
+          path: out/
+          if-no-files-found: error
+
+  build:
+    needs: frontend
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+          - platform: macos-latest
+            target: x86_64-apple-darwin
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download static frontend
+        uses: actions/download-artifact@v4
+        with:
+          name: next-export
+          path: out/
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2.0.0" --locked
+      - name: Build and create draft release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
+          tauriScript: cargo tauri
+          args: --config tauri.ci.conf.json --target ${{ matrix.target }}
+          tagName: ${{ github.ref_name }}
+          releaseName: Dictum ${{ github.ref_name }}
+          releaseBody: These desktop bundles are unsigned. Review and sign them before publishing this release.
+          releaseDraft: true
+          prerelease: false
+          uploadWorkflowArtifacts: true
+          workflowArtifactNamePattern: dictum-[version]-[platform]-[arch]-[bundle][setup].[ext]
